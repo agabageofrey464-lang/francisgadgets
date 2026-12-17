@@ -65,9 +65,12 @@ export async function generateMetadata({
 export default async function ProductsPage({ searchParams: searchParamsPromise }: { searchParams: Promise<SearchParams> }) {
   const searchParams = await searchParamsPromise;
   const [products, categories] = await Promise.all([
-    getProducts(searchParams),
+    // If the API is unreachable, show the page with a notice rather than crash.
+    getProducts(searchParams).catch(() => null),
     apiFetch<Category[]>("/categories").catch(() => [] as Category[]),
   ]);
+  const unavailable = products === null;
+  const page: Page<ProductListItem> = products ?? { items: [], total: 0, page: 1, page_size: 12, pages: 0 };
 
   const activeCategory = categories.find((c) => c.slug === searchParams.category) ?? null;
   const heading = searchParams.q
@@ -142,7 +145,7 @@ export default async function ProductsPage({ searchParams: searchParamsPromise }
 
         <div className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-gray-500">{products.total} products</p>
+            <p className="text-sm text-gray-500">{page.total} products</p>
             <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
               {SORT_OPTIONS.map((opt) => (
                 <Link
@@ -156,11 +159,17 @@ export default async function ProductsPage({ searchParams: searchParamsPromise }
             </div>
           </div>
 
-          {products.items.length === 0 ? (
+          {page.items.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white px-6 py-12 text-center">
               <EmptyBoxGraphic className="mx-auto mb-4 w-32 text-brand-600" />
-              <p className="text-sm font-medium text-ink-900">No products match these filters.</p>
-              <p className="mt-1 text-sm text-gray-500">Try widening the price range or clearing a filter.</p>
+              <p className="text-sm font-medium text-ink-900">
+                {unavailable ? "Products are temporarily unavailable." : "No products match these filters."}
+              </p>
+              <p className="mt-1 text-sm text-gray-500">
+                {unavailable
+                  ? "Please try again in a few minutes, or order on WhatsApp."
+                  : "Try widening the price range or clearing a filter."}
+              </p>
               <Link
                 href="/products"
                 className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
@@ -170,7 +179,7 @@ export default async function ProductsPage({ searchParams: searchParamsPromise }
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {products.items.map((p) => (
+              {page.items.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
@@ -180,14 +189,14 @@ export default async function ProductsPage({ searchParams: searchParamsPromise }
             <AdSlot placement="product_list" />
           </div>
 
-          {products.pages > 1 && (
+          {page.pages > 1 && (
             <div className="mt-8 flex flex-wrap justify-center gap-2">
-              {Array.from({ length: products.pages }, (_, i) => i + 1).map((p) => (
+              {Array.from({ length: page.pages }, (_, i) => i + 1).map((p) => (
                 <Link
                   key={p}
                   href={buildQuery({ page: String(p) })}
                   className={
-                    p === products.page
+                    p === page.page
                       ? "rounded-md bg-brand-600 px-3 py-1.5 text-sm font-medium text-white"
                       : "rounded-md border border-gray-300 px-3 py-1.5 text-sm text-ink-900 hover:bg-gray-50"
                   }
