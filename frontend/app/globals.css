@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 body {
-  color: #0f172a;
-  background-color: #f4f8f8;
+  color: #100f31;
+  background-color: #f8f5fa;
   /* Inter's own fallback metrics are close, but let the browser render at the
      face's intended weights rather than faking any that are missing. */
   font-synthesis-weight: none;

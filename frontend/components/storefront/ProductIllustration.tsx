@@ -10,17 +10,17 @@ import type { ReactElement } from "react";
  * style, and cost no network request -- they are inline SVG, crisp at any
  * density, and themable from the brand palette.
  *
- * Everything is flat fills in graphite with a single amber highlight -- no
+ * Everything is flat fills in graphite with a single orange highlight (the logo's orange) -- no
  * gradients, no shadows -- so a grid reads as one designed system rather than
- * clip art. Graphite deliberately sits apart from the teal UI: teal means
+ * clip art. Graphite deliberately sits apart from the purple UI: purple means
  * 'you can click this', so artwork must not compete with it.
  */
 
 const VARIANTS = [
-  { body: "#1e293b", shade: "#0f172a", screen: "#cbd5e1", screenDim: "#94a3b8", accent: "#fbbf24" },
-  { body: "#334155", shade: "#1e293b", screen: "#e2e8f0", screenDim: "#cbd5e1", accent: "#d97706" },
-  { body: "#0f172a", shade: "#020617", screen: "#94a3b8", screenDim: "#64748b", accent: "#fbbf24" },
-  { body: "#283548", shade: "#16202e", screen: "#dbe3ec", screenDim: "#a8b6c6", accent: "#f59e0b" },
+  { body: "#1e293b", shade: "#0f172a", screen: "#cbd5e1", screenDim: "#94a3b8", accent: "#f69f3e" },
+  { body: "#334155", shade: "#1e293b", screen: "#e2e8f0", screenDim: "#cbd5e1", accent: "#fb9948" },
+  { body: "#0f172a", shade: "#020617", screen: "#94a3b8", screenDim: "#64748b", accent: "#f69f3e" },
+  { body: "#283548", shade: "#16202e", screen: "#dbe3ec", screenDim: "#a8b6c6", accent: "#e8862a" },
 ];
 
 type Palette = (typeof VARIANTS)[number];

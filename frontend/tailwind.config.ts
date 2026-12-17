@@ -10,51 +10,53 @@ const config: Config = {
         display: ["var(--font-jakarta)", ...defaultTheme.fontFamily.sans],
       },
       colors: {
-        // Primary -- deep teal. The logo keeps its own purple/orange; the UI
-        // deliberately sits beside it rather than copying it.
-        // 600 is the button/link step and clears 4.5:1 on white.
+        // Primary -- the logo's purple. 600 is the logo purple itself (#8a55a3)
+        // and is the button/link step: 5.4:1 on white, so it passes AA for text.
         brand: {
-          50: "#f0fdfa",
-          100: "#ccfbf1",
-          200: "#99f6e4",
-          300: "#5eead4",
-          400: "#2dd4bf",
-          500: "#14b8a6",
-          600: "#0f766e",
-          700: "#115e59",
-          800: "#134e4a",
-          900: "#0f3d3a",
-          950: "#042f2e",
+          50: "#f9f5fb",
+          100: "#f2e8f6",
+          200: "#e5d1ec",
+          300: "#d1afdc",
+          400: "#b586c6",
+          500: "#9d68b4",
+          600: "#8a55a3",
+          700: "#72448a",
+          800: "#5c3870",
+          900: "#4a2f5b",
+          950: "#2d1838",
         },
-        // Action & urgency -- amber. 500 and up are the steps safe for white text.
+        // Action & urgency -- the logo's orange (400 is the logo orange, #f69f3e).
+        // Use 400 and below for fills under dark text; 500 and up are the steps
+        // safe for white text (500 is 5:1 on white).
         accent: {
-          50: "#fffbeb",
-          100: "#fef3c7",
-          200: "#fde68a",
-          300: "#fcd34d",
-          400: "#fbbf24",
-          500: "#d97706",
-          600: "#b45309",
-          700: "#92400e",
-          800: "#78350f",
-          900: "#713f12",
-          950: "#451a03",
+          50: "#fff7ed",
+          100: "#ffedd5",
+          200: "#fed7aa",
+          300: "#fdba74",
+          400: "#f69f3e",
+          500: "#b45309",
+          600: "#9a4508",
+          700: "#7c3a0a",
+          800: "#66300c",
+          900: "#55290d",
+          950: "#2f1404",
         },
+        // Text and dark bands -- the logo's navy.
         ink: {
-          900: "#0f172a",
-          800: "#1e293b",
-          700: "#334155",
+          900: "#100f31",
+          800: "#1f1d47",
+          700: "#36345e",
         },
         // Surfaces. The shop is mostly white cards, so the page behind them
         // carries a faint brand tint -- white then reads as "raised", not default.
         surface: {
-          DEFAULT: "#f4f8f8", // page background
-          muted: "#e6f2f1", // banded sections, table headers
-          line: "#cfe6e3", // hairlines on tinted ground
+          DEFAULT: "#f8f5fa", // page background
+          muted: "#f0e8f4", // banded sections, table headers
+          line: "#e3d5ea", // hairlines on tinted ground
         },
       },
       backgroundImage: {
-        "brand-flag": "linear-gradient(90deg, #0f766e 0%, #14b8a6 45%, #f59e0b 100%)",
+        "brand-flag": "linear-gradient(90deg, #8a55a3 0%, #a96da8 45%, #f69f3e 100%)",
       },
       keyframes: {
         marquee: {
