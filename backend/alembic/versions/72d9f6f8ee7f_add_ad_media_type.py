@@ -23,7 +23,11 @@ def upgrade() -> None:
         "ads",
         sa.Column("media_type", ad_media_type, nullable=False, server_default="IMAGE"),
     )
-    op.alter_column("ads", "media_type", server_default=None)
+    # SQLite has no ALTER COLUMN ... DROP DEFAULT, so on the local dev
+    # database the default stays. It is harmless there: the app always sets
+    # media_type explicitly. Postgres (production) drops it as before.
+    if op.get_bind().dialect.name != "sqlite":
+        op.alter_column("ads", "media_type", server_default=None)
 
 
 def downgrade() -> None:

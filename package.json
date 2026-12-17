@@ -11,7 +11,7 @@
     "typecheck": "npm --prefix frontend exec tsc -- --noEmit",
     "install:frontend": "npm --prefix frontend install",
     "api": "cd backend && .venv/Scripts/python.exe -m uvicorn app.main:app --port 8100 --reload",
-    "api:seed": "cd backend && .venv/Scripts/python.exe scripts/seed.py",
+    "api:seed": "cd backend && .venv/Scripts/python.exe scripts/seed_catalogue.py",
     "api:test": "cd backend && .venv/Scripts/python.exe -m pytest -q"
   }
 }
