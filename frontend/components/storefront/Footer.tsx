@@ -137,7 +137,12 @@ export async function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col gap-3 border-t border-gray-100 pt-6 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} Francis Gadgets Technologies. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} Francis Gadgets Technologies. All rights reserved.{" "}
+            <Link href="/photo-credits" className="hover:text-brand-600 hover:underline">
+              Photo credits
+            </Link>
+          </p>
           <span className="flex items-center gap-1.5">
             <UgandaFlagIcon className="h-3 w-[18px] shrink-0 rounded-[2px]" />
             Uganda

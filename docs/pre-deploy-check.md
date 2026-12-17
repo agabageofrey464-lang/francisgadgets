@@ -75,8 +75,11 @@ These are safe locally but wrong in production. None are set for you.
    The remaining 120 photos are of the right *kind* of device but not
    necessarily the exact unit stocked — still worth reviewing before launch.
 
-2. **Wikimedia photos need attribution.** Most are CC BY-SA. Sources are recorded
-   in `backend/scripts/seed.py`. Credit them or replace with your own photography.
+2. **Wikimedia photos need attribution.** *Done 2026-12-17:* every Commons photo
+   (author, licence, source link) is credited on `/photo-credits`, linked from the
+   footer. The list lives in `frontend/lib/photo-credits.ts`; when you replace a
+   photo with your own, remove its entry there. Add an entry if you ever add
+   another Commons photo.
 
 3. **Product names and prices are plausible, not real.** They were written to
    fill the catalogue. Check every one against actual stock before selling.
