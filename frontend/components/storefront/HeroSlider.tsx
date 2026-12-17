@@ -19,6 +19,8 @@ export function HeroSlider({ products }: { products: ProductListItem[] }) {
   const slides = products.slice(0, 6);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  /** Pointer position over the hero, -0.5..0.5 on each axis, for the 3D lean. */
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const go = useCallback(
     (step: number) => setIndex((i) => (i + step + slides.length) % slides.length),
@@ -35,7 +37,14 @@ export function HeroSlider({ products }: { products: ProductListItem[] }) {
     <section
       className="relative overflow-hidden bg-gray-100"
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseLeave={() => {
+        setPaused(false);
+        setTilt({ x: 0, y: 0 });
+      }}
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        setTilt({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 });
+      }}
       aria-roledescription="carousel"
       aria-label="Featured products"
     >
@@ -72,10 +81,12 @@ export function HeroSlider({ products }: { products: ProductListItem[] }) {
                   active ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0"
                 }`}
               >
+                <div className="relative mx-auto w-full max-w-xl [perspective:1200px]">
                 <Link
                   href={`/products/${product.slug}`}
                   tabIndex={active ? 0 : -1}
-                  className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden bg-white shadow-sm"
+                  style={{ transform: `rotateX(${tilt.y * -8}deg) rotateY(${tilt.x * 12}deg)` }}
+                  className="relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-20px_rgba(16,15,49,0.35)] transition-transform duration-300 ease-out [transform-style:preserve-3d]"
                 >
                   <ProductThumb
                     image={product.images[0]}
@@ -83,7 +94,7 @@ export function HeroSlider({ products }: { products: ProductListItem[] }) {
                     categorySlug={product.category?.slug}
                     sizes="(max-width: 768px) 90vw, 560px"
                     patternId={`hero-slide-${product.id}`}
-                    className={`object-contain p-6 transition-transform duration-[1200ms] ${active ? "scale-100" : "scale-95"}`}
+                    className={`object-contain p-6 transition-transform duration-[1200ms] motion-safe:animate-float3d ${active ? "scale-100" : "scale-95"}`}
                   />
                   {discount !== null && (
                     <span className="absolute left-0 top-0 bg-red-600 px-3 py-1.5 text-base font-bold text-white">
@@ -91,6 +102,9 @@ export function HeroSlider({ products }: { products: ProductListItem[] }) {
                     </span>
                   )}
                 </Link>
+                {/* Floor shadow, so the panel reads as floating above the page. */}
+                <div className="mx-auto mt-4 h-4 w-3/4 animate-shadow-pulse rounded-[100%] bg-ink-900/30 blur-md" aria-hidden />
+                </div>
 
                 <div className="text-center md:text-left">
                   <p className="line-clamp-2 text-3xl font-extrabold leading-tight tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">

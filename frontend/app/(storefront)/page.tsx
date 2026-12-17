@@ -5,6 +5,7 @@ import { AdSlot } from "@/components/storefront/AdSlot";
 import { CategorySidebar } from "@/components/storefront/CategorySidebar";
 import { FestivalStrip } from "@/components/storefront/FestivalStrip";
 import { HeroSlider } from "@/components/storefront/HeroSlider";
+import { Showroom3D } from "@/components/storefront/Showroom3D";
 import { HeroDealStrips } from "@/components/storefront/HeroDealStrips";
 import { ProductRail } from "@/components/storefront/ProductRail";
 import { PromiseStrip } from "@/components/storefront/PromiseStrip";
@@ -157,9 +158,9 @@ export default async function HomePage() {
                 <Link
                   key={c.id}
                   href={`/products?category=${c.slug}`}
-                  className="group flex flex-col items-center text-center"
+                  className="group flex flex-col items-center text-center [perspective:600px]"
                 >
-                  <div className="relative aspect-square w-full max-w-[7.5rem] overflow-hidden rounded-full bg-gray-50 ring-1 ring-gray-200 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:ring-2 group-hover:ring-brand-400">
+                  <div className="relative aspect-square w-full max-w-[7.5rem] overflow-hidden rounded-full bg-gray-50 shadow-[0_10px_20px_-10px_rgba(16,15,49,0.4)] ring-1 ring-gray-200 transition-all duration-500 [transform-style:preserve-3d] group-hover:-translate-y-2 group-hover:[transform:rotateX(14deg)_rotateY(-14deg)] group-hover:shadow-[0_24px_30px_-12px_rgba(16,15,49,0.45)] group-hover:ring-2 group-hover:ring-brand-400">
                     {c.image_url && !isUnreachableImageUrl(c.image_url) ? (
                       <Image
                         src={c.image_url}
@@ -184,6 +185,8 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <Showroom3D products={[...deals, ...newArrivals].slice(0, 8)} />
 
       <ProductRail
         title="Best deals"

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { ProductThumb } from "@/components/storefront/ProductThumb";
+import { Tilt } from "@/components/ui/Tilt";
 import type { ProductListItem } from "@/lib/types";
 import { discountPercent, formatCurrency, splitPrice } from "@/lib/utils";
 
@@ -49,9 +50,10 @@ function DealTile({ products, delay }: { products: ProductListItem[]; delay: num
   const [currency, amount] = splitPrice(product.price);
 
   return (
+    <Tilt max={6} glare={false}>
     <Link
       href={`/products/${product.slug}`}
-      className="group relative flex min-h-[9rem] items-center gap-4 overflow-hidden rounded-xl bg-gray-50 p-4 ring-1 ring-gray-100 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-900/10 hover:ring-brand-300"
+      className="group relative flex h-full min-h-[9rem] items-center gap-4 overflow-hidden rounded-xl bg-gray-50 p-4 ring-1 ring-gray-100 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-900/10 hover:ring-brand-300"
     >
       {/* Soft brand glow behind the photo. */}
       <span
@@ -116,6 +118,7 @@ function DealTile({ products, delay }: { products: ProductListItem[]; delay: num
         </span>
       )}
     </Link>
+    </Tilt>
   );
 }
 

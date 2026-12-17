@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 
 import { ProductThumb } from "@/components/storefront/ProductThumb";
 import { WishlistButton } from "@/components/storefront/WishlistButton";
+import { Tilt } from "@/components/ui/Tilt";
 import { Stars } from "@/components/ui/Stars";
 import { useCartStore } from "@/lib/cart-store";
 import type { ProductListItem } from "@/lib/types";
@@ -25,6 +26,7 @@ export function ProductCard({ product }: { product: ProductListItem }) {
   const onSale = discount !== null && Boolean(product.compare_at_price);
 
   return (
+    <Tilt max={8}>
     <div className="group flex h-full flex-col bg-white p-3 transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(16,15,49,0.10)]">
       <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-white">
         <ProductThumb
@@ -98,5 +100,6 @@ export function ProductCard({ product }: { product: ProductListItem }) {
         </button>
       </div>
     </div>
+    </Tilt>
   );
 }

@@ -63,9 +63,19 @@ const config: Config = {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        float3d: {
+          "0%, 100%": { transform: "translateY(0) rotateX(6deg) rotateY(-10deg)" },
+          "50%": { transform: "translateY(-14px) rotateX(2deg) rotateY(8deg)" },
+        },
+        shadowPulse: {
+          "0%, 100%": { transform: "scaleX(1)", opacity: "0.35" },
+          "50%": { transform: "scaleX(0.8)", opacity: "0.2" },
+        },
       },
       animation: {
         marquee: "marquee 22s linear infinite",
+        float3d: "float3d 6s ease-in-out infinite",
+        "shadow-pulse": "shadowPulse 6s ease-in-out infinite",
       },
     },
   },
