@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { AdSlot } from "@/components/storefront/AdSlot";
-import { BrandHero } from "@/components/storefront/BrandHero";
 import { CategorySidebar } from "@/components/storefront/CategorySidebar";
 import { FestivalStrip } from "@/components/storefront/FestivalStrip";
-import { HeroBanner } from "@/components/storefront/HeroBanner";
+import { HeroSlider } from "@/components/storefront/HeroSlider";
 import { HeroDealStrips } from "@/components/storefront/HeroDealStrips";
 import { ProductRail } from "@/components/storefront/ProductRail";
 import { PromiseStrip } from "@/components/storefront/PromiseStrip";
@@ -101,12 +100,8 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* Brand statement first: who we are and the four things most people come
-          looking for. It carries the page's h1, so there is no separate
-          screen-reader-only heading. */}
-      <BrandHero>
-        <HeroBanner products={heroProducts} aspectClassName="aspect-[16/10] sm:aspect-[16/9]" />
-      </BrandHero>
+      {/* Full-width product slider. It carries the page's (screen-reader) h1. */}
+      <HeroSlider products={heroProducts} />
 
       <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
         <div className="grid gap-4 lg:grid-cols-[15rem_1fr] xl:grid-cols-[15rem_1fr_15rem]">

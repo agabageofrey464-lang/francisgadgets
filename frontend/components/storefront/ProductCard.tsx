@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 
 import { ProductThumb } from "@/components/storefront/ProductThumb";
+import { WishlistButton } from "@/components/storefront/WishlistButton";
 import { Stars } from "@/components/ui/Stars";
 import { useCartStore } from "@/lib/cart-store";
 import type { ProductListItem } from "@/lib/types";
@@ -43,6 +44,7 @@ export function ProductCard({ product }: { product: ProductListItem }) {
         {!inStock && (
           <span className="absolute left-0 top-0 bg-ink-900 px-2.5 py-1 text-sm font-semibold text-white">Sold out</span>
         )}
+        <WishlistButton product={product} className="absolute right-0 top-0" />
       </Link>
 
       <div className="flex flex-1 flex-col pt-4">

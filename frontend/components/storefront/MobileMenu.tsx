@@ -25,6 +25,7 @@ const BROWSE_LINKS = [
   { href: "/gallery", label: "Gallery" },
   { href: "/apps", label: "Our app" },
   { href: "/track-order", label: "Track an order" },
+  { href: "/wishlist", label: "My wishlist" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Support" },
 ];
