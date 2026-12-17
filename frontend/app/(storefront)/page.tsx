@@ -195,7 +195,8 @@ export default async function HomePage() {
         subtitle="Biggest price drops in stock right now"
         href="/products?sort=price_asc"
         products={deals}
-        accent="bg-accent-400"
+        accent="bg-red-600"
+        bannerTitle="Hot deals today"
       />
 
       <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
@@ -206,7 +207,8 @@ export default async function HomePage() {
         title="New arrivals"
         subtitle="Latest stock on the shelves"
         href="/products?sort=newest"
-        products={newArrivals.slice(0, 6)}
+        products={newArrivals.slice(0, 8)}
+        bannerTitle="Fresh in store"
       />
 
       {featuredCategories.map((category, i) => (
@@ -215,8 +217,9 @@ export default async function HomePage() {
           title={category.name}
           subtitle={`${category.product_count} products available`}
           href={`/products?category=${category.slug}`}
-          products={catalogue.filter((p) => p.category?.slug === category.slug && isSellable(p)).slice(0, 6)}
+          products={catalogue.filter((p) => p.category?.slug === category.slug && isSellable(p)).slice(0, 8)}
           accent="bg-brand-600"
+          bannerTitle={`Shop ${category.name}`}
         />
       ))}
 
