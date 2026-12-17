@@ -144,43 +144,52 @@ export default async function HomePage() {
       </section>
 
       {stockedCategories.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-bold text-ink-900 sm:text-lg">Shop by category</h2>
-            <Link href="/products" className="text-sm font-medium text-brand-600 hover:underline">
-              Browse all
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {stockedCategories.map((c) => (
+        <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6">
+          {/* Popular categories: round photos on a soft tinted band. */}
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-50 via-white to-accent-50 px-4 py-8 sm:px-8">
+            <span className="pointer-events-none absolute -left-10 top-6 h-24 w-24 rounded-full bg-brand-200/50" aria-hidden />
+            <span className="pointer-events-none absolute right-16 -top-8 h-20 w-20 rounded-full bg-accent-200/60" aria-hidden />
+            <span className="pointer-events-none absolute -bottom-10 right-1/3 h-28 w-28 rounded-full bg-brand-100" aria-hidden />
+
+            <div className="relative mb-6 flex items-end justify-between">
+              <h2 className="text-xl font-bold text-ink-900 sm:text-2xl">Popular categories</h2>
               <Link
-                key={c.id}
-                href={`/products?category=${c.slug}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-brand-300 hover:shadow-md"
+                href="/products"
+                className="text-xs font-bold uppercase tracking-wider text-brand-600 hover:text-ink-900"
               >
-                <div className="relative aspect-[4/3] bg-gray-50">
-                  {c.image_url && !isUnreachableImageUrl(c.image_url) ? (
-                    <Image
-                      src={c.image_url}
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <CategoryTileGraphic slug={c.slug} name={c.name} />
-                  )}
-                </div>
-                <div className="px-3 py-2.5">
-                  <p className="line-clamp-2 text-xs font-medium leading-snug text-ink-900 group-hover:text-brand-600">
+                View all
+              </Link>
+            </div>
+
+            <div className="relative grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+              {stockedCategories.map((c) => (
+                <Link
+                  key={c.id}
+                  href={`/products?category=${c.slug}`}
+                  className="group flex flex-col items-center text-center"
+                >
+                  <div className="relative aspect-square w-full max-w-[7.5rem] overflow-hidden rounded-full bg-white shadow-md ring-4 ring-white transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:ring-brand-200">
+                    {c.image_url && !isUnreachableImageUrl(c.image_url) ? (
+                      <Image
+                        src={c.image_url}
+                        alt=""
+                        fill
+                        sizes="120px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                    ) : (
+                      <CategoryTileGraphic slug={c.slug} name={c.name} />
+                    )}
+                  </div>
+                  <p className="mt-3 line-clamp-2 text-xs font-semibold leading-snug text-ink-900 group-hover:text-brand-600">
                     {c.name}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-gray-400">
+                  <p className="text-[11px] text-gray-400">
                     {c.product_count} {c.product_count === 1 ? "item" : "items"}
                   </p>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       )}

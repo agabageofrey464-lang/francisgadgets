@@ -1,10 +1,9 @@
 "use client";
 
-import { ShoppingCart } from "lucide-react";
+import { Check, ShoppingCart, X } from "lucide-react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 
-import { ProductAssurances } from "@/components/storefront/ProductAssurances";
 import { ProductThumb } from "@/components/storefront/ProductThumb";
 import { Stars } from "@/components/ui/Stars";
 import { useCartStore } from "@/lib/cart-store";
@@ -12,8 +11,9 @@ import type { ProductListItem } from "@/lib/types";
 import { discountPercent, formatCurrency, splitPrice } from "@/lib/utils";
 
 /**
- * Marketplace-style product card: no box or border -- the photo sits directly
- * on the page, with title, rating, price and delivery line stacked beneath it.
+ * Catalogue-style product card: a bordered white cell with the photo on top,
+ * a small discount tag, stock line, price and a full-width add-to-cart button.
+ * Cards sit edge to edge in a grid so a shelf reads as one clean table.
  */
 export function ProductCard({ product }: { product: ProductListItem }) {
   const addItem = useCartStore((s) => s.addItem);
@@ -24,35 +24,38 @@ export function ProductCard({ product }: { product: ProductListItem }) {
   const [currency, amount] = splitPrice(product.price);
 
   return (
-    <div className="group flex h-full flex-col">
-      <Link
-        href={`/products/${product.slug}`}
-        className="relative block aspect-square overflow-hidden rounded-lg bg-white"
-      >
+    <div className="group flex h-full flex-col border border-gray-200 bg-white p-3 transition-all duration-300 hover:z-10 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-900/10">
+      <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-white">
         <ProductThumb
           image={image}
           name={product.name}
           categorySlug={product.category?.slug}
           sizes="(max-width: 768px) 45vw, 220px"
           patternId={`card-dots-${product.id}`}
+          className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
         />
 
         {inStock && discount !== null && (
-          <span className="absolute left-1.5 top-1.5 rounded bg-accent-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+          <span className="absolute left-0 top-0 bg-accent-500 px-1.5 py-0.5 text-[11px] font-bold text-white">
             -{discount}%
           </span>
         )}
         {!inStock && (
-          <span className="absolute left-1.5 top-1.5 rounded bg-ink-900/80 px-1.5 py-0.5 text-[11px] font-semibold text-white">
-            Out of stock
+          <span className="absolute left-0 top-0 bg-ink-900 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+            Sold out
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col pt-2">
+      <div className="flex flex-1 flex-col pt-3">
+        {product.category?.name && (
+          <p className="mb-1 truncate text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+            {product.category.name}
+          </p>
+        )}
         <Link
           href={`/products/${product.slug}`}
-          className="line-clamp-3 text-sm leading-snug text-ink-800 hover:text-brand-700 hover:underline"
+          className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-ink-900 hover:text-brand-600"
         >
           {product.name}
         </Link>
@@ -61,27 +64,20 @@ export function ProductCard({ product }: { product: ProductListItem }) {
           <Stars average={product.rating_average} count={product.review_count} />
         </div>
 
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
-          <span className="text-xs font-semibold text-ink-900">{currency}</span>
-          <span className="price text-lg font-bold leading-none text-ink-900">{amount}</span>
-          {discount !== null && product.compare_at_price && (
-            <span className="price text-xs text-gray-400 line-through">{formatCurrency(product.compare_at_price)}</span>
-          )}
-        </div>
-
-        <p className="mt-1 text-xs text-gray-500">
-          {inStock ? (
-            <>
-              Get it <span className="font-semibold text-ink-900">same-day</span> in Kampala
-            </>
-          ) : (
-            "Currently unavailable"
-          )}
+        <p className={`mt-1 flex items-center gap-1 text-xs font-semibold ${inStock ? "text-emerald-600" : "text-gray-400"}`}>
+          {inStock ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : <X className="h-3.5 w-3.5" />}
+          {inStock ? (lowStock ? `Only ${product.stock_quantity} left` : "In stock") : "Out of stock"}
         </p>
 
-        {lowStock && <p className="mt-0.5 text-xs font-medium text-accent-700">Only {product.stock_quantity} left</p>}
-
-        <ProductAssurances variant="compact" className="mt-1.5" />
+        <div className="mt-auto pt-2">
+          <p className="price h-4 text-xs text-gray-400 line-through">
+            {discount !== null && product.compare_at_price ? formatCurrency(product.compare_at_price) : ""}
+          </p>
+          <p className="flex items-baseline gap-1">
+            <span className="text-xs font-semibold text-brand-600">{currency}</span>
+            <span className="price text-lg font-extrabold leading-none text-brand-600">{amount}</span>
+          </p>
+        </div>
 
         <button
           disabled={!inStock}
@@ -96,7 +92,7 @@ export function ProductCard({ product }: { product: ProductListItem }) {
             });
             toast.success(`${product.name} added to cart`);
           }}
-          className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-600 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 bg-brand-600 py-2 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-ink-900 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
         >
           {inStock && <ShoppingCart className="h-3.5 w-3.5" />}
           {inStock ? "Add to cart" : "Out of stock"}

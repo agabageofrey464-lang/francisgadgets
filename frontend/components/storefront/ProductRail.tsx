@@ -56,15 +56,15 @@ export function ProductRail({ title, subtitle, href, products, accent = "bg-bran
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-3 flex items-end justify-between gap-3">
+      <div className="mb-4 flex items-end justify-between gap-3 border-b border-gray-200 pb-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className={`h-8 w-1 shrink-0 rounded-full ${accent}`} aria-hidden />
+          <span className={`h-8 w-1.5 shrink-0 ${accent}`} aria-hidden />
           <div className="min-w-0">
-            <h2 className="truncate text-base font-bold text-ink-900 sm:text-lg">{title}</h2>
+            <h2 className="truncate text-lg font-bold text-ink-900 sm:text-xl">{title}</h2>
             {subtitle && <p className="truncate text-xs text-gray-500">{subtitle}</p>}
           </div>
         </div>
-        <Link href={href} className="shrink-0 text-sm font-medium text-brand-700 hover:underline">
+        <Link href={href} className="shrink-0 text-xs font-bold uppercase tracking-wider text-brand-600 hover:text-ink-900">
           See all
         </Link>
       </div>
@@ -72,7 +72,7 @@ export function ProductRail({ title, subtitle, href, products, accent = "bg-bran
       <div className="relative">
         <div
           ref={scroller}
-          className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {products.map((product) => (
             <div key={product.id} className="w-[9.5rem] shrink-0 snap-start sm:w-[11rem] lg:w-[12.5rem]">

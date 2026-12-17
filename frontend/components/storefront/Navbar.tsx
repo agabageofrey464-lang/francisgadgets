@@ -68,12 +68,12 @@ export function Navbar() {
   const count = mounted ? cartCount(items) : 0;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
+    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white shadow-sm">
       {/* Row 0 -- utility strip: the things shoppers check before they buy. */}
-      <div className="bg-ink-900 text-white">
+      <div className="bg-brand-700 text-white">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-1.5 text-xs sm:px-6">
           <span className="flex items-center gap-1.5 text-white/70">
-            <ShieldCheck className="h-3.5 w-3.5 text-accent-400" />
+            <ShieldCheck className="h-3.5 w-3.5 text-accent-300" />
             <span className="hidden sm:inline">Genuine products &middot;&nbsp;</span>delivery across Uganda
           </span>
 
@@ -103,13 +103,14 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Row 1 -- identity, search and account actions. */}
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 md:gap-6">
+      {/* Row 1 -- identity, search and account actions, on a dark band. */}
+      <div className="bg-ink-900">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3.5 sm:px-6 md:gap-6">
         <button
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
-          className="-ml-2 rounded-lg p-2 text-ink-900 hover:bg-gray-100 md:hidden"
+          className="-ml-2 rounded-full p-2 text-white hover:bg-white/10 md:hidden"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -120,31 +121,31 @@ export function Navbar() {
             alt="Francis Gadgets Technologies"
             width={42}
             height={42}
-            className="rounded-full ring-1 ring-gray-200"
+            className="rounded-full ring-2 ring-white/20"
           />
-          <span className="hidden text-sm font-bold leading-tight text-ink-900 lg:block">
+          <span className="hidden text-sm font-bold leading-tight text-white lg:block">
             Francis Gadgets
-            <span className="block text-[11px] font-medium uppercase tracking-wider text-brand-600">Technologies</span>
+            <span className="block text-[11px] font-medium uppercase tracking-wider text-accent-400">Technologies</span>
           </span>
         </Link>
 
         <SearchBar categories={categories} className="hidden flex-1 md:block md:max-w-2xl" />
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-2">
           {session ? (
             <>
               {/* The category row no longer carries "My Orders", so this is the
                   way in to orders and account details on desktop. */}
               <Link
                 href="/account"
-                className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-ink-900 sm:flex"
+                className="hidden h-10 items-center gap-1.5 rounded-full border border-white/25 px-2.5 text-sm font-medium text-white transition-colors hover:border-accent-400 hover:text-accent-400 sm:flex"
               >
                 <UserIcon className="h-[18px] w-[18px]" />
                 <span className="hidden xl:inline">Account</span>
               </Link>
               <button
                 onClick={() => signOut({ callbackUrl: "/" })}
-                className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-ink-900 sm:flex"
+                className="hidden h-10 items-center gap-1.5 rounded-full border border-white/25 px-2.5 text-sm font-medium text-white transition-colors hover:border-accent-400 hover:text-accent-400 sm:flex"
               >
                 <LogOut className="h-[18px] w-[18px]" />
                 <span className="hidden xl:inline">Sign out</span>
@@ -153,7 +154,7 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-ink-900 sm:flex"
+              className="hidden h-10 items-center gap-1.5 rounded-full border border-white/25 px-2.5 text-sm font-medium text-white transition-colors hover:border-accent-400 hover:text-accent-400 sm:flex"
             >
               <UserIcon className="h-[18px] w-[18px]" />
               <span className="hidden xl:inline">Sign in</span>
@@ -162,26 +163,28 @@ export function Navbar() {
 
           <Link
             href="/cart"
-            className="flex items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+            aria-label="Cart"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-white transition-colors hover:border-accent-400 hover:text-accent-400"
           >
             <span className="relative">
               <ShoppingCart className="h-[18px] w-[18px]" />
               {count > 0 && (
-                <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-accent-600 px-1 text-[10px] font-bold text-white">
+                <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-accent-400 px-1 text-[10px] font-bold text-ink-900">
                   {count}
                 </span>
               )}
             </span>
-            <span className="hidden xl:inline">Cart</span>
-          </Link>
+                      </Link>
         </div>
       </div>
 
+      </div>
+
       {/* Row 2 -- category navigation, desktop only. */}
-      <div className="hidden bg-brand-700 md:block">
-        <nav className="mx-auto flex max-w-7xl items-center gap-7 px-4 text-sm font-medium text-white sm:px-6">
+      <div className="hidden bg-white md:block">
+        <nav className="mx-auto flex max-w-7xl items-center gap-6 px-4 text-[13px] font-semibold uppercase tracking-wide text-ink-900 sm:px-6">
           <div className="relative" onMouseEnter={() => setShopOpen(true)} onMouseLeave={() => setShopOpen(false)}>
-            <Link href="/products" className="flex items-center gap-1 py-2.5 transition-colors hover:text-accent-300">
+            <Link href="/products" className="flex items-center gap-1 border-b-2 border-transparent py-3 transition-colors hover:border-brand-600 hover:text-brand-600">
               Products
               <ChevronDown className="h-3.5 w-3.5" />
             </Link>
@@ -191,7 +194,7 @@ export function Navbar() {
                   <Link
                     key={c.id}
                     href={`/products?category=${c.slug}`}
-                    className="flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm text-gray-600 hover:bg-brand-50 hover:text-brand-700"
+                    className="flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm font-medium normal-case tracking-normal text-gray-600 hover:bg-brand-50 hover:text-brand-700"
                   >
                     <span className="min-w-0 truncate">{c.name}</span>
                     {c.product_count > 0 && (
@@ -207,7 +210,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`py-2.5 transition-colors hover:text-accent-300 ${
+              className={`border-b-2 border-transparent py-3 transition-colors hover:border-brand-600 hover:text-brand-600 ${
                 "hideBelow" in link ? HIDE_CLASS[link.hideBelow as string] : ""
               }`}
             >
@@ -215,7 +218,7 @@ export function Navbar() {
             </Link>
           ))}
 
-          <span className="ml-auto flex items-center gap-1.5 py-2.5 text-xs text-white/70">
+          <span className="ml-auto flex items-center gap-1.5 py-3 text-xs font-medium normal-case tracking-normal text-brand-600">
             <Package className="h-3.5 w-3.5" />
             Same-day delivery in Kampala
           </span>
