@@ -133,7 +133,7 @@ export function HomeMarquee({
                       <span className="text-[11px] text-gray-400 line-through sm:text-sm">
                         {formatCurrency(product.compare_at_price)}
                       </span>
-                      <span className="rounded bg-accent-600 px-1.5 py-0.5 text-[10px] font-bold text-white sm:text-xs">
+                      <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white sm:text-xs">
                         -{discount}%
                       </span>
                     </>

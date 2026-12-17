@@ -70,10 +70,10 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white shadow-sm">
       {/* Row 0 -- utility strip: the things shoppers check before they buy. */}
-      <div className="bg-brand-700 text-white">
+      <div className="border-b border-white/10 bg-ink-900 text-white">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-1.5 text-xs sm:px-6">
           <span className="flex items-center gap-1.5 text-white/70">
-            <ShieldCheck className="h-3.5 w-3.5 text-accent-300" />
+            <ShieldCheck className="h-3.5 w-3.5 text-accent-400" />
             <span className="hidden sm:inline">Genuine products &middot;&nbsp;</span>delivery across Uganda
           </span>
 

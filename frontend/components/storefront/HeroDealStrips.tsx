@@ -51,11 +51,11 @@ function DealTile({ products, delay }: { products: ProductListItem[]; delay: num
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group relative flex min-h-[9rem] items-center gap-4 overflow-hidden rounded-xl bg-gradient-to-br from-brand-50 to-white p-4 ring-1 ring-brand-100 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-900/10 hover:ring-brand-300"
+      className="group relative flex min-h-[9rem] items-center gap-4 overflow-hidden rounded-xl bg-gray-50 p-4 ring-1 ring-gray-100 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-900/10 hover:ring-brand-300"
     >
       {/* Soft brand glow behind the photo. */}
       <span
-        className="pointer-events-none absolute -left-8 -top-8 h-32 w-32 rounded-full bg-brand-200/40 blur-2xl"
+        className="pointer-events-none absolute -left-8 -top-8 h-32 w-32 rounded-full bg-white blur-2xl"
         aria-hidden
       />
 
@@ -72,7 +72,7 @@ function DealTile({ products, delay }: { products: ProductListItem[]; delay: num
 
       <span className="relative flex min-w-0 flex-1 flex-col">
         {product.category?.name && (
-          <span className="mb-1 truncate text-[10px] font-semibold uppercase tracking-wider text-brand-500">
+          <span className="mb-1 truncate text-[10px] font-semibold uppercase tracking-wider text-gray-400">
             {product.category.name}
           </span>
         )}
@@ -97,7 +97,7 @@ function DealTile({ products, delay }: { products: ProductListItem[]; delay: num
       </span>
 
       {discount !== null && (
-        <span className="absolute right-3 top-3 rounded-full bg-accent-400 px-2.5 py-1 text-xs font-extrabold leading-none text-ink-900 shadow-sm">
+        <span className="absolute right-3 top-3 rounded-full bg-red-600 px-2.5 py-1 text-xs font-extrabold leading-none text-white shadow-sm">
           -{discount}%
         </span>
       )}
@@ -109,7 +109,7 @@ function DealTile({ products, delay }: { products: ProductListItem[]; delay: num
             <span
               key={p.id}
               className={`h-1 rounded-full transition-all duration-300 ${
-                i === index ? "w-4 bg-brand-500" : "w-1 bg-brand-200"
+                i === index ? "w-4 bg-ink-900" : "w-1 bg-gray-300"
               }`}
             />
           ))}
@@ -154,7 +154,7 @@ export function HeroDealStrips({
         </div>
         <Link
           href="/products"
-          className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+          className="inline-flex items-center gap-1 rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-ink-900 transition-colors hover:border-ink-900"
         >
           View all
           <ArrowRight className="h-3.5 w-3.5" />

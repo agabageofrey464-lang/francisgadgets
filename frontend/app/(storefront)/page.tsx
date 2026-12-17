@@ -146,13 +146,9 @@ export default async function HomePage() {
       {stockedCategories.length > 0 && (
         <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6">
           {/* Popular categories: round photos on a soft tinted band. */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-50 via-white to-accent-50 px-4 py-8 sm:px-8">
-            <span className="pointer-events-none absolute -left-10 top-6 h-24 w-24 rounded-full bg-brand-200/50" aria-hidden />
-            <span className="pointer-events-none absolute right-16 -top-8 h-20 w-20 rounded-full bg-accent-200/60" aria-hidden />
-            <span className="pointer-events-none absolute -bottom-10 right-1/3 h-28 w-28 rounded-full bg-brand-100" aria-hidden />
-
+          <div className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white px-4 py-8 shadow-sm sm:px-8">
             <div className="relative mb-6 flex items-end justify-between">
-              <h2 className="text-xl font-bold text-ink-900 sm:text-2xl">Popular categories</h2>
+              <h2 className="flex items-center gap-3 text-lg font-bold text-ink-900 sm:text-xl"><span className="h-7 w-1.5 bg-brand-600" aria-hidden />Popular categories</h2>
               <Link
                 href="/products"
                 className="text-xs font-bold uppercase tracking-wider text-brand-600 hover:text-ink-900"
@@ -168,7 +164,7 @@ export default async function HomePage() {
                   href={`/products?category=${c.slug}`}
                   className="group flex flex-col items-center text-center"
                 >
-                  <div className="relative aspect-square w-full max-w-[7.5rem] overflow-hidden rounded-full bg-white shadow-md ring-4 ring-white transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:ring-brand-200">
+                  <div className="relative aspect-square w-full max-w-[7.5rem] overflow-hidden rounded-full bg-gray-50 ring-1 ring-gray-200 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:ring-2 group-hover:ring-brand-400">
                     {c.image_url && !isUnreachableImageUrl(c.image_url) ? (
                       <Image
                         src={c.image_url}
@@ -199,7 +195,7 @@ export default async function HomePage() {
         subtitle="Biggest price drops in stock right now"
         href="/products?sort=price_asc"
         products={deals}
-        accent="bg-accent-600"
+        accent="bg-accent-400"
       />
 
       <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
@@ -220,7 +216,7 @@ export default async function HomePage() {
           subtitle={`${category.product_count} products available`}
           href={`/products?category=${category.slug}`}
           products={catalogue.filter((p) => p.category?.slug === category.slug && isSellable(p)).slice(0, 6)}
-          accent={["bg-brand-600", "bg-ink-800", "bg-brand-900"][i % 3]}
+          accent="bg-brand-600"
         />
       ))}
 

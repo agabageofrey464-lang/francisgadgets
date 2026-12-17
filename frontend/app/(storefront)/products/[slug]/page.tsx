@@ -153,7 +153,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 <span className="price text-sm text-gray-400 line-through">
                   {formatCurrency(product.compare_at_price)}
                 </span>
-                <span className="rounded bg-accent-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                <span className="rounded bg-red-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
                   -{discount}%
                 </span>
                 <span className="text-xs font-medium text-accent-700">

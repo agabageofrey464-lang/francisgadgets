@@ -22,27 +22,27 @@ import { CONTACT } from "@/lib/social";
  */
 export function BrandHero({ children }: { children?: React.ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-ink-900">
+    <section className="relative overflow-hidden border-b border-gray-100 bg-gradient-to-br from-brand-50 via-white to-white">
       <div
-        className="pointer-events-none absolute -left-24 -top-32 h-80 w-80 rounded-full bg-brand-600/20 blur-3xl"
+        className="pointer-events-none absolute -left-24 -top-32 h-80 w-80 rounded-full bg-brand-200/40 blur-3xl"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-accent-200/30 blur-3xl"
         aria-hidden
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 md:py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
         <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
-          <span className="rounded-full bg-brand-600/20 px-3 py-1 text-xs font-medium text-brand-300">
+          <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm ring-1 ring-brand-100">
             New arrivals every week
           </span>
 
-          <h1 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-3xl md:text-4xl">
+          <h1 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-ink-900 sm:text-3xl md:text-5xl">
             Your digital dreams, <span className="bg-brand-flag bg-clip-text text-transparent">delivered.</span>
           </h1>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base">
             Genuine phones, laptops, desktops, CCTV and security cameras, GPS trackers and accessories &mdash; sourced
             properly, priced fairly, and delivered anywhere in Uganda.
           </p>
@@ -59,19 +59,19 @@ export function BrandHero({ children }: { children?: React.ReactNode }) {
               href={CONTACT.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-ink-900 transition-colors hover:border-ink-900"
             >
               Ask us on WhatsApp
             </a>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-300 lg:justify-start">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-600 lg:justify-start">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-accent-500" />
+              <ShieldCheck className="h-4 w-4 text-brand-600" />
               Genuine products
             </span>
             <span className="flex items-center gap-1.5">
-              <Truck className="h-4 w-4 text-accent-500" />
+              <Truck className="h-4 w-4 text-brand-600" />
               Fast delivery across Uganda
             </span>
           </div>

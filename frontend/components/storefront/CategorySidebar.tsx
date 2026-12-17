@@ -42,7 +42,7 @@ export function CategorySidebar({ categories }: { categories: Category[] }) {
       className="relative hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:block"
       onMouseLeave={() => setActiveSlug(null)}
     >
-      <p className="rounded-t-2xl bg-gradient-to-r from-brand-600 to-brand-700 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-white">
+      <p className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink-900"><span className="h-3.5 w-1 rounded-full bg-brand-600" aria-hidden />
         All categories
       </p>
 
