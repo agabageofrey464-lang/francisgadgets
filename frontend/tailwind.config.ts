@@ -27,19 +27,19 @@ const config: Config = {
         },
         // Action & urgency -- the logo's orange (400 is the logo orange, #f69f3e).
         // Use 400 and below for fills under dark text; 500 and up are the steps
-        // safe for white text (500 is 5:1 on white).
+        // safe for white text (500, the logo's red-orange swoosh, is 5.2:1 on white).
         accent: {
           50: "#fff7ed",
           100: "#ffedd5",
           200: "#fed7aa",
           300: "#fdba74",
           400: "#f69f3e",
-          500: "#b45309",
-          600: "#9a4508",
-          700: "#7c3a0a",
-          800: "#66300c",
-          900: "#55290d",
-          950: "#2f1404",
+          500: "#c2410c",
+          600: "#a3360b",
+          700: "#86300e",
+          800: "#6e2a10",
+          900: "#5a2410",
+          950: "#311005",
         },
         // Text and dark bands -- the logo's navy.
         ink: {

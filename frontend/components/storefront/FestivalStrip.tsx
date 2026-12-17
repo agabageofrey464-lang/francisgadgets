@@ -11,7 +11,7 @@ interface Offer {
   body: string;
   href: string;
   icon: LucideIcon;
-  /** Solid colour per offer -- flat fills, no gradients. */
+  /** Background per offer: a soft diagonal blend within the brand palette. */
   color: string;
 }
 
@@ -21,28 +21,28 @@ const OFFERS: Offer[] = [
     body: "UGX 50,000 per camera, fitted by our own technicians.",
     href: "/products?category=installation-services",
     icon: Wrench,
-    color: "bg-brand-700",
+    color: "bg-gradient-to-br from-brand-500 to-brand-800",
   },
   {
     title: "GPS tracker fitting",
     body: "UGX 30,000 including activation on your vehicle.",
     href: "/products?category=gps-trackers",
     icon: Percent,
-    color: "bg-accent-600",
+    color: "bg-gradient-to-br from-accent-500 to-accent-700",
   },
   {
     title: "Same-day in Kampala",
     body: "Order before afternoon and get it the same day.",
     href: "/products",
     icon: Truck,
-    color: "bg-ink-800",
+    color: "bg-gradient-to-br from-ink-700 to-ink-900",
   },
   {
     title: "Genuine stock only",
     body: "Authorised channels, warranty where offered.",
     href: "/about",
     icon: ShieldCheck,
-    color: "bg-brand-900",
+    color: "bg-gradient-to-br from-brand-700 to-ink-900",
   },
 ];
 
@@ -79,7 +79,7 @@ function WhatsAppTile() {
       href={CONTACT.whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-white p-3 transition-colors hover:border-brand-300"
+      className="group flex items-center gap-2.5 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
     >
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-600">
         <MessageCircle className="h-4 w-4" />
@@ -96,7 +96,7 @@ function TrackOrderTile() {
   return (
     <Link
       href="/track-order"
-      className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-white p-3 transition-colors hover:border-brand-300"
+      className="group flex items-center gap-2.5 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
     >
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
         <Truck className="h-4 w-4" />
@@ -180,15 +180,19 @@ export function FestivalStrip({
       {/* Rotating offer -- the colour is part of the offer, so the whole panel changes with it. */}
       <Link
         href={offer.href}
-        className={`group relative flex min-h-[9.5rem] flex-col justify-between overflow-hidden rounded-xl p-4 text-white transition-colors duration-500 ${isRow ? "" : "flex-1"} ${offer.color}`}
+        className={`group relative flex min-h-[9.5rem] flex-col justify-between overflow-hidden rounded-2xl p-4 shadow-sm text-white transition-colors duration-500 ${isRow ? "" : "flex-1"} ${offer.color}`}
       >
-        <div>
-          <offer.icon className="mb-2 h-5 w-5 text-white/80" />
-          <p className="text-sm font-bold leading-tight">{offer.title}</p>
+        <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10" aria-hidden />
+        <span className="pointer-events-none absolute -bottom-12 -right-4 h-24 w-24 rounded-full bg-accent-400/20" aria-hidden />
+        <div className="relative">
+          <span className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-white/15 ring-1 ring-white/20">
+            <offer.icon className="h-[18px] w-[18px]" />
+          </span>
+          <p className="text-base font-bold leading-tight">{offer.title}</p>
           <p className="mt-1 text-xs leading-relaxed text-white/80">{offer.body}</p>
         </div>
 
-        <div className="mt-3 flex items-center justify-between">
+        <div className="relative mt-3 flex items-center justify-between">
           <span className="inline-flex items-center gap-1 text-xs font-semibold">
             See more
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

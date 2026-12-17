@@ -39,10 +39,10 @@ export function CategorySidebar({ categories }: { categories: Category[] }) {
   return (
     <nav
       aria-label="Product categories"
-      className="relative hidden rounded-xl border border-gray-200 bg-white lg:block"
+      className="relative hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:block"
       onMouseLeave={() => setActiveSlug(null)}
     >
-      <p className="border-b border-gray-100 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-gray-400">
+      <p className="rounded-t-2xl bg-gradient-to-r from-brand-600 to-brand-700 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-white">
         All categories
       </p>
 
